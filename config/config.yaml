@@ -1,0 +1,105 @@
+# News Skill Configuration for OpenClaw/Hermes
+
+sources:
+  cnn:
+    name: "CNN"
+    url: "http://rss.cnn.com/rss/edition.rss"
+    enabled: true
+
+  rthk:
+    name: "RTHK"
+    url: "https://rthk.hk/rthk/news/feed/cnews"
+    enabled: true
+
+  china_daily:
+    name: "China Daily"
+    url: "https://www.chinadaily.com.cn/rss/china_rss.xml"
+    enabled: true
+    type: "scrape"
+
+  al_jazeera:
+    name: "Al Jazeera"
+    url: "https://www.aljazeera.com/xml/rss/all.xml"
+    enabled: true
+
+  all_africa:
+    name: "All Africa"
+    url: "https://allafrica.com/tools/headlines/rss/cn/c.rss"
+    enabled: true
+
+  financial_times:
+    name: "Financial Times"
+    url: "https://www.ft.com/rss/home"
+    enabled: true
+
+topics:
+  war:
+    emoji: "🔴"
+    name_zh: "戰爭"
+    keywords: ["war", "conflict", "military", "battle", "invasion", "combat", "attack", "defense"]
+
+  trade:
+    emoji: "🟊"
+    name_zh: "貿易"
+    keywords: ["trade", "economy", "market", "business", "tariff", "import", "export", "stock", "finance"]
+
+  politics:
+    emoji: "🏛"
+    name_zh: "政治"
+    keywords: ["election", "government", "policy", "diplomacy", "summit", "political", "minister", "president"]
+
+  technology:
+    emoji: "💻"
+    name_zh: "科技"
+    keywords: ["AI", "technology", "innovation", "startup", "computing", "digital", "software", "hardware"]
+
+translation:
+  target_language: "zh-Hant"  # Traditional Chinese
+  service: "libre"  # Options: libre (free), google, openai, deepl
+
+  # LibreTranslate Configuration (FREE - Recommended for starting)
+  # Uses public instances. For production, consider self-hosting:
+  # https://github.com/LibreTranslate/LibreTranslate
+  libre_url: "https://libretranslate.de/translate"
+
+  # Google Cloud Translation (Paid)
+  # api_key: ""  # Add your Google Cloud Translation API key here
+  # To get Google Cloud Translation API key:
+  # 1. Go to https://console.cloud.google.com/
+  # 2. Create a new project or select existing
+  # 3. Enable "Cloud Translation API"
+  # 4. Go to "APIs & Services" > "Credentials"
+  # 5. Create API key
+  # 6. Set environment variable: export GOOGLE_APPLICATION_CREDENTIALS=/path/to/credentials.json
+
+  # OpenAI API (Paid - Best Quality)
+  # openai_api_key: ""  # Add your OpenAI API key here
+  # Get from: https://platform.openai.com/api-keys
+
+  # DeepL API (Paid - Excellent for European languages)
+  # deepl_api_key: ""  # Add your DeepL API key here
+  # Get from: https://www.deepl.com/pro-api
+
+whatsapp:
+  # Hermes configuration
+  hermes_api_endpoint: ""  # Add Hermes API endpoint here
+  hermes_api_key: ""  # Add Hermes API key here
+
+  recipients:
+    - "+852xxxxxxxx"  # Replace with actual phone numbers
+
+  delivery_time: "07:30"
+  timezone: "Asia/Hong_Kong"
+
+limits:
+  articles_per_day: 30
+  max_articles_per_topic: 8
+  min_articles_per_topic: 5
+
+cache:
+  file: "data/cache.json"
+  cleanup_days: 7
+
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  file: "logs/news_skill.log"

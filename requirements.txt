@@ -1,0 +1,13 @@
+feedparser==6.0.10
+requests==2.31.0
+beautifulsoup4==4.12.2
+google-cloud-translate==3.11.2
+pyyaml==6.0.1
+schedule==1.2.0
+python-dateutil==2.8.2
+
+# Optional: for development and testing
+# pytest==7.4.3
+# pytest-cov==4.1.0
+# black==23.12.1
+# flake8==6.1.0
